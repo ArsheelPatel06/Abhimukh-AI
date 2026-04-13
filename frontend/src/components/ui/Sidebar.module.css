@@ -1,0 +1,40 @@
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100%;
+  background: var(--color-bg-secondary);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  overflow-y: auto;
+}
+
+/* Brand header */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brandIcon {
+  font-size: 1.6rem;
+}
+
+.brandName {
+  display: block;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: #e6edf3;
+  letter-spacing: -0.01em;
+}
+
+.brandSub {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: #8b949e;
+  margin-top: 1px;
+}

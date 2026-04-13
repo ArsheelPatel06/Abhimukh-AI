@@ -1,0 +1,26 @@
+.layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-bg-primary);
+}
+
+.mapArea {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Loading / error screen */
+.statusScreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: var(--color-bg-primary);
+  color: #8b949e;
+  font-size: var(--font-size-lg);
+  font-family: var(--font-family);
+}
