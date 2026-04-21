@@ -6,15 +6,10 @@
 
 // Types match pollutionData.js schema
 const LAYER_CONFIG = [
-  { type: 'industry',       label: 'Industrial',     icon: '🏭', color: '#9CA3AF' },
-  { type: 'construction',   label: 'Construction',   icon: '🏗️', color: '#EAB308' },
-  { type: 'traffic',        label: 'Traffic',        icon: '🚗', color: '#EF4444' },
-  { type: 'biomass',        label: 'Biomass',        icon: '🔥', color: '#F97316' },
-  { type: 'administrative', label: 'Administrative', icon: '🏛️', color: '#2563EB' },
-  { type: 'residential',    label: 'Residential',    icon: '🏠', color: '#8B5CF6' },
-  { type: 'infrastructure', label: 'Infrastructure', icon: '🛣️', color: '#10B981' },
-  { type: 'healthcare',     label: 'Healthcare',     icon: '🏥', color: '#F43F5E' },
-  { type: 'commercial',     label: 'Commercial',     icon: '🏢', color: '#F59E0B' },
+  { type: 'industry',       label: 'Industrial',         icon: '🏭', color: '#9CA3AF' },
+  { type: 'construction',   label: 'Construction',       icon: '🏗️', color: '#EAB308' },
+  { type: 'traffic',        label: 'Transport',          icon: '🚗', color: '#EF4444' },
+  { type: 'biomass',        label: 'Biomass & Fuel Burning', icon: '🔥', color: '#F97316' },
 ];
 
 /**

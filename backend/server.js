@@ -22,10 +22,26 @@ app.get('/api/pollution-data', async (req, res) => {
       { id: 'c8', name: 'Ahmedabad', lat: 23.0225, lng: 72.5714 },
     ];
 
-    const generateRandomOffset = (lat, lng, radius = 0.5) => ({
-      lat: lat + (Math.random() * radius * 2 - radius),
-      lng: lng + (Math.random() * radius * 2 - radius),
-    });
+    const generateRandomOffset = (city, radius = 0.5) => {
+      let latOffset = (Math.random() * radius * 2 - radius);
+      let lngOffset = (Math.random() * radius * 2 - radius);
+      
+      let lat = city.lat + latOffset;
+      let lng = city.lng + lngOffset;
+
+      // Keep points mostly inland for coastal cities
+      if (city.name === 'Mumbai') {
+        // Mumbai ocean is West. Prevent deep negative lng offsets
+        lng = city.lng + (Math.random() * radius * 1.5 - radius * 0.1);
+        if (lat < 19.0) lng += 0.04; // South Mumbai curves further East
+      } else if (city.name === 'Chennai') {
+        // Chennai ocean is East. Prevent deep positive lng offsets
+        lng = city.lng + (Math.random() * radius * 1.5 - radius);
+        if (lng > 80.28) lng = 80.28 - Math.random() * 0.05;
+      }
+
+      return { lat, lng };
+    };
 
     let liveDataPoints = [];
 
@@ -126,7 +142,7 @@ app.get('/api/pollution-data', async (req, res) => {
           const severities = ['low', 'medium', 'high'];
           
           for (let i = 0; i < pointCount; i++) {
-            const coords = generateRandomOffset(city.lat, city.lng, 0.12);
+            const coords = generateRandomOffset(city, 0.12);
             const type = layers[i % layers.length];
             let severity = severities[Math.floor(Math.random() * 3)];
             if (aqi > 150 && Math.random() > 0.5) severity = 'high';

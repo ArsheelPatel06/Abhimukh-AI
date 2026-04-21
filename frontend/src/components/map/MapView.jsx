@@ -72,17 +72,17 @@ export default function MapView({ pollutionData, flyToTarget, activeLayers, acti
   // FlyTo effect
   useEffect(() => {
     if (!mapInstanceRef.current || !flyToTarget) return;
-    try {
-      if (typeof mapInstanceRef.current.flyTo === 'function') {
-        mapInstanceRef.current.flyTo({
-          center: [flyToTarget.longitude, flyToTarget.latitude],
-          zoom: flyToTarget.zoom ?? 15,
-          duration: 1500
-        });
-      } else if (typeof mapInstanceRef.current.setCenter === 'function') {
-        mapInstanceRef.current.setCenter([flyToTarget.latitude, flyToTarget.longitude]);
-        mapInstanceRef.current.setZoom(flyToTarget.zoom ?? 13);
-      }
+      try {
+        if (mapInstanceRef.current.flyTo) {
+          mapInstanceRef.current.flyTo({
+            center: [flyToTarget.longitude, flyToTarget.latitude],
+            zoom: flyToTarget.zoom ?? mapInstanceRef.current.getZoom(),
+            duration: 1200
+          });
+        } else {
+          mapInstanceRef.current.setCenter([flyToTarget.latitude, flyToTarget.longitude]);
+          mapInstanceRef.current.setZoom(flyToTarget.zoom ?? mapInstanceRef.current.getZoom());
+        }
     } catch (err) {
       console.error("Map flyTo error:", err);
     }

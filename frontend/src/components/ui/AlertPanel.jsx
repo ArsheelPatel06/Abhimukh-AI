@@ -10,9 +10,9 @@ import { TYPE_COLOR } from '../../utils/colors.js';
 
 const TYPE_LABEL = {
   construction: 'Construction',
-  traffic:      'Traffic',
-  biomass:      'Biomass',
-  industry:     'Industry',
+  traffic:      'Transport',
+  biomass:      'Biomass & Fuel Burning',
+  industry:     'Industrial',
 };
 
 const SEVERITY_STYLE = {

@@ -13,7 +13,7 @@ import DataTableWidget from '../components/widgets/DataTableWidget.jsx';
 import LocationMapWidget from '../components/widgets/LocationMapWidget.jsx';
 
 // All layer types available in the schema
-const ALL_LAYERS = new Set(['construction', 'traffic', 'biomass', 'industry', 'administrative', 'residential', 'infrastructure', 'healthcare', 'commercial']);
+const ALL_LAYERS = new Set(['construction', 'traffic', 'biomass', 'industry']);
 
 export default function Dashboard() {
   const [pollutionData, setPollutionData] = useState([]);
@@ -31,7 +31,17 @@ export default function Dashboard() {
       try {
         const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5005';
         const res = await fetch(`${API_BASE}/api/pollution-data`);
-        const data = await res.json();
+        let data = await res.json();
+        
+        // Map subclass categories purely into construction
+        const mergeIntoConstruction = ['residential', 'infrastructure', 'administrative', 'healthcare', 'commercial'];
+        data = data.map(p => {
+          if (mergeIntoConstruction.includes(p.type)) {
+            return { ...p, originalType: p.type, type: 'construction' };
+          }
+          return p;
+        });
+
         setPollutionData(data);
       } catch (err) {
         console.error("Failed to fetch pollution data from backend:", err);
@@ -74,7 +84,7 @@ export default function Dashboard() {
 
   const handleMarkerClick = useCallback((point) => {
     setActivePoint(point);
-    setFlyToTarget({ longitude: point.longitude, latitude:  point.latitude, zoom: 15 });
+    setFlyToTarget({ longitude: point.longitude, latitude:  point.latitude });
   }, []);
 
   const handleLocationSelect = useCallback((coords) => {
